@@ -7,7 +7,7 @@
 </head>
 <body><div class="box"><div class="spin" id="sp"></div><h2 id="t">Łączenie z galerią...</h2><p id="d">Szukam aktywnego serwera domowego.</p><div id="l"></div></div>
 <script>
-const S = ["https://ts.net", "https://ts.net"];
+const S = ["https://chmura.ts.net/mama", "https://stasiu.ts.net/"];
 async function ping(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),3500);try{await fetch(u,{mode:"no-cors",cache:"no-store",signal:c.signal});clearTimeout(t);return true;}catch(e){clearTimeout(t);return false;}}
 (async()=>{for(const u of S){if(await ping(u)){document.getElementById("t").textContent="Połączono! Otwieram galerię...";location.replace(u);return;}}
 document.getElementById("sp").style.display="none";document.getElementById("t").textContent="Serwery są chwilowo wyłączone";document.getElementById("d").textContent="Oba komputery domowe są teraz uśpione. Spróbuj ponownie za chwilę lub wybierz ręcznie:";document.getElementById("l").innerHTML=S.map((u,i)=>`<a href="${u}">Serwer ${i+1}</a>`).join(" &bull; ");})();
