@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rodzinna Galeria Zdjęć</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#111827;color:#f9fafb;font-family:system-ui,sans-serif;text-align:center;padding:20px}.box{max-width:420px;background:#1f2937;padding:32px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,.4)}.spin{width:42px;height:42px;border:4px solid #374151;border-top-color:#f59e0b;border-radius:50%;animation:s 1s linear infinite;margin:0 auto 20px}@keyframes s{to{transform:rotate(360deg)}}a{color:#fbbf24;text-decoration:none;display:inline-block;margin-top:12px}</style>
+</head>
+<body><div class="box"><div class="spin" id="sp"></div><h2 id="t">Łączenie z galerią...</h2><p id="d">Szukam aktywnego serwera domowego.</p><div id="l"></div></div>
+<script>
+const S = ["https://ts.net", "https://ts.net"];
+async function ping(u){const c=new AbortController();const t=setTimeout(()=>c.abort(),3500);try{await fetch(u,{mode:"no-cors",cache:"no-store",signal:c.signal});clearTimeout(t);return true;}catch(e){clearTimeout(t);return false;}}
+(async()=>{for(const u of S){if(await ping(u)){document.getElementById("t").textContent="Połączono! Otwieram galerię...";location.replace(u);return;}}
+document.getElementById("sp").style.display="none";document.getElementById("t").textContent="Serwery są chwilowo wyłączone";document.getElementById("d").textContent="Oba komputery domowe są teraz uśpione. Spróbuj ponownie za chwilę lub wybierz ręcznie:";document.getElementById("l").innerHTML=S.map((u,i)=>`<a href="${u}">Serwer ${i+1}</a>`).join(" &bull; ");})();
+</script></body></html>
